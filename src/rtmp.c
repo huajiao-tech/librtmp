@@ -5246,7 +5246,7 @@ fail:
   return total;
 }
 
-static const AVal av_setDataFrame = AVC("@setDataFrame");
+//static const AVal av_setDataFrame = AVC("@setDataFrame");
 
 int
 RTMP_Write(RTMP *r, const char *buf, int size)
@@ -5287,17 +5287,17 @@ RTMP_Write(RTMP *r, const char *buf, int size)
             !pkt->m_nTimeStamp) || pkt->m_packetType == RTMP_PACKET_TYPE_INFO)
 	    {
 	      pkt->m_headerType = RTMP_PACKET_SIZE_LARGE;
-	      if (pkt->m_packetType == RTMP_PACKET_TYPE_INFO)
-		pkt->m_nBodySize += 16;
+	 //     if (pkt->m_packetType == RTMP_PACKET_TYPE_INFO)
+		//pkt->m_nBodySize += 16;
 	    }
 	  else
 	    {
 	      pkt->m_headerType = RTMP_PACKET_SIZE_MEDIUM;
 	    }
 
-      if (pkt->m_packetType == RTMP_PACKET_TYPE_VIDEO) {
-          pkt->m_nChannel = 0x04 + 0x01;
-      }
+      //if (pkt->m_packetType == RTMP_PACKET_TYPE_VIDEO) {
+      //    pkt->m_nChannel = 0x04 + 0x01;
+      //}
 
 	  if (!RTMPPacket_Alloc(pkt, pkt->m_nBodySize))
 	    {
@@ -5305,12 +5305,12 @@ RTMP_Write(RTMP *r, const char *buf, int size)
 	      return FALSE;
 	    }
 	  enc = pkt->m_body;
-	  pend = enc + pkt->m_nBodySize;
-	  if (pkt->m_packetType == RTMP_PACKET_TYPE_INFO)
-	    {
-	      enc = AMF_EncodeString(enc, pend, &av_setDataFrame);
-	      pkt->m_nBytesRead = enc - pkt->m_body;
-	    }
+	  //pend = enc + pkt->m_nBodySize;
+	  //if (pkt->m_packetType == RTMP_PACKET_TYPE_INFO)
+	  //  {
+	  //    enc = AMF_EncodeString(enc, pend, &av_setDataFrame);
+	  //    pkt->m_nBytesRead = enc - pkt->m_body;
+	  //  }
 	}
       else
 	{
